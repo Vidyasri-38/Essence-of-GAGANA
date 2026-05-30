@@ -1,0 +1,835 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essence of Gagana</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fffdf9;
+            color: #222;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: min(1200px, 90%);
+            margin: auto;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title span {
+            color: #c89b5e;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-title h2 {
+            font-size: 48px;
+            margin-top: 10px;
+        }
+
+        /* NAVBAR */
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 38px;
+            font-family: 'Playfair Display', serif;
+            color: #b88646;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #222;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #c89b5e;
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            height: 100vh;
+            background:
+                linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.6)),
+                url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1600&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            animation: fadeUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 82px;
+            color: #3c2f2f;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            color: #5f5f5f;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.4s;
+        }
+
+        .primary-btn {
+            background: #c89b5e;
+            color: #fff;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(200, 155, 94, 0.3);
+        }
+
+        .secondary-btn {
+            border: 1px solid #c89b5e;
+            color: #c89b5e;
+        }
+
+        .secondary-btn:hover {
+            background: #c89b5e;
+            color: #fff;
+        }
+
+        /* ABOUT */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .about-images img {
+            border-radius: 24px;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-content h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            line-height: 1.9;
+            color: #666;
+        }
+
+        /* SERVICES */
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 35px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            transition: 0.4s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-card i {
+            font-size: 40px;
+            color: #c89b5e;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+        }
+
+        /* EVENTS */
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .event-card {
+            overflow: hidden;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            background: #fff;
+            transition: 0.4s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .event-card img {
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .event-content {
+            padding: 25px;
+        }
+
+        /* GALLERY */
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-grid img {
+            height: 320px;
+            object-fit: cover;
+            border-radius: 24px;
+            transition: 0.4s;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.03);
+        }
+
+        /* TESTIMONIALS */
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: #fff;
+            padding: 35px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .testimonial-card h4 {
+            margin-top: 20px;
+            color: #c89b5e;
+        }
+
+        /* CONTACT */
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info {
+            background: #fff;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .contact-item i {
+            color: #c89b5e;
+            margin-top: 5px;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            border-radius: 50px;
+            background: #25D366;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-5px);
+        }
+
+        .map {
+            overflow: hidden;
+            border-radius: 24px;
+            min-height: 400px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #faf4eb;
+            padding: 80px 0 30px;
+            margin-top: 100px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #555;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #c89b5e;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        /* ANIMATION */
+
+        .fade {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 1s;
+        }
+
+        .fade.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:900px) {
+
+            .hero h1 {
+                font-size: 56px;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 80px;
+                right: -100%;
+                background: #fff;
+                flex-direction: column;
+                width: 250px;
+                padding: 30px;
+                transition: 0.4s;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+        }
+
+        @media(max-width:600px) {
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section-title h2,
+            .about-content h2 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container navbar">
+
+            <div class="logo">Essence of Gagana</div>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="menu-btn" id="menuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+
+        </div>
+    </header>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>Crafting Elegant Celebrations</h1>
+
+            <p>
+                Luxury event planning with timeless elegance,
+                beautiful decor, and unforgettable experiences
+                for weddings, parties, and premium celebrations.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#contact" class="btn primary-btn">Book Event</a>
+                <a href="#services" class="btn secondary-btn">Explore Services</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="about">
+
+        <div class="container about-grid fade">
+
+            <div class="about-images">
+                <img
+                    src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=1200&auto=format&fit=crop">
+                <img
+                    src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?q=80&w=1200&auto=format&fit=crop">
+            </div>
+
+            <div class="about-content">
+
+                <div class="section-title" style="text-align:left;">
+                    <span>ABOUT US</span>
+                    <h2>Creating Moments That Last Forever</h2>
+                </div>
+
+                <p>
+                    Essence of Gagana specializes in elegant event planning,
+                    luxury wedding decor, birthday celebrations,
+                    corporate events, and premium experiences tailored
+                    to your vision.
+                </p>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section id="services">
+
+        <div class="container">
+
+            <div class="section-title fade">
+                <span>SERVICES</span>
+                <h2>Our Premium Services</h2>
+            </div>
+
+            <div class="services-grid">
+
+                <div class="service-card fade">
+                    <i class="fa-solid fa-ring"></i>
+                    <h3>Wedding Planning</h3>
+                    <p>Luxury wedding experiences with premium decor.</p>
+                </div>
+
+                <div class="service-card fade">
+                    <i class="fa-solid fa-cake-candles"></i>
+                    <h3>Birthday Events</h3>
+                    <p>Beautiful birthday celebrations with stylish themes.</p>
+                </div>
+
+                <div class="service-card fade">
+                    <i class="fa-solid fa-building"></i>
+                    <h3>Corporate Events</h3>
+                    <p>Professional and elegant corporate event setups.</p>
+                </div>
+
+                <div class="service-card fade">
+                    <i class="fa-solid fa-heart"></i>
+                    <h3>Engagement Decor</h3>
+                    <p>Romantic engagement setups with luxury styling.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+
+        <div class="container">
+
+            <div class="section-title fade">
+                <span>FEATURED EVENTS</span>
+                <h2>Elegant Celebrations</h2>
+            </div>
+
+            <div class="events-grid">
+
+                <div class="event-card fade">
+                    <img
+                        src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=1200&auto=format&fit=crop">
+                    <div class="event-content">
+                        <h3>Luxury Wedding</h3>
+                        <p>Royal wedding decor with floral elegance.</p>
+                    </div>
+                </div>
+
+                <div class="event-card fade">
+                    <img
+                        src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=1200&auto=format&fit=crop">
+                    <div class="event-content">
+                        <h3>Birthday Celebration</h3>
+                        <p>Stylish and vibrant birthday experiences.</p>
+                    </div>
+                </div>
+
+                <div class="event-card fade">
+                    <img
+                        src="https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1200&auto=format&fit=crop">
+                    <div class="event-content">
+                        <h3>Corporate Gala</h3>
+                        <p>Elegant corporate gatherings and networking events.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section id="gallery">
+
+        <div class="container">
+
+            <div class="section-title fade">
+                <span>GALLERY</span>
+                <h2>Beautiful Event Moments</h2>
+            </div>
+
+            <div class="gallery-grid">
+
+                <img class="fade"
+                    src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=1200&auto=format&fit=crop">
+
+                <img class="fade"
+                    src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?q=80&w=1200&auto=format&fit=crop">
+
+                <img class="fade"
+                    src="https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1200&auto=format&fit=crop">
+
+                <img class="fade"
+                    src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=1200&auto=format&fit=crop">
+
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+
+        <div class="container">
+
+            <div class="section-title fade">
+                <span>TESTIMONIALS</span>
+                <h2>What Clients Say</h2>
+            </div>
+
+            <div class="testimonial-grid">
+
+                <div class="testimonial-card fade">
+                    <p>
+                        “Absolutely magical decor and flawless execution.”
+                    </p>
+                    <h4>— Priya & Rahul</h4>
+                </div>
+
+                <div class="testimonial-card fade">
+                    <p>
+                        “Elegant event styling and professional coordination.”
+                    </p>
+                    <h4>— Sandeep Kumar</h4>
+                </div>
+
+                <div class="testimonial-card fade">
+                    <p>
+                        “Every detail was luxurious and beautifully managed.”
+                    </p>
+                    <h4>— Ananya Reddy</h4>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact">
+
+        <div class="container contact-grid fade">
+
+            <div class="contact-info">
+
+                <div class="section-title" style="text-align:left;">
+                    <span>CONTACT</span>
+                    <h2>Let's Plan Your Event</h2>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <p>Hyderabad, India</p>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <p>+91 73868 66232</p>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <p>essenceofgagana@gmail.com</p>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fa-solid fa-clock"></i>
+                    <p>Available Daily: 9 AM – 9 PM</p>
+                </div>
+
+                <a class="whatsapp-btn" href="https://wa.me/917386866232" target="_blank">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+                    Book on WhatsApp
+
+                </a>
+
+            </div>
+
+            <div class="map">
+
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.524992601482!2d78.4867!3d17.3850!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb99c6b63e2b8f%3A0x4f6e31d9114ef95!2sHyderabad!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin"
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+
+        <div class="container footer-grid">
+
+            <div>
+                <div class="logo">Essence of Gagana</div>
+                <p>
+                    Elegant luxury event experiences crafted beautifully.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Services</a>
+                <a href="#">Gallery</a>
+                <a href="#">Contact</a>
+            </div>
+
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 Essence of Gagana. All Rights Reserved.
+        </div>
+
+    </footer>
+
+    <script>
+
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        const fades = document.querySelectorAll('.fade');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        });
+
+        fades.forEach((fade) => {
+            observer.observe(fade);
+        });
+
+    </script>
+
+</body>
+
+</html>
+```
